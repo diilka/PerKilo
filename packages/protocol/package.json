@@ -1,0 +1,17 @@
+{
+  "name": "@perkilo/protocol",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Versioned wire protocol, runtime validation, and security invariants for PerKilo",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.mjs"
+    }
+  },
+  "scripts": {
+    "test:protocol": "node --test test/protocol.test.mjs",
+    "typecheck": "../../spikes/core-portability/node_modules/.bin/tsc -p tsconfig.json --noEmit"
+  }
+}

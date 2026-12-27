@@ -1,0 +1,12 @@
+{
+  "name": "@perkilo/host-files",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Policy-enforced file broker, TOCTOU/symlink guards, atomic writes, and document/checkpoint contract for PerKilo",
+  "exports": {
+    ".": {
+      "default": "./src/index.mjs"
+    }
+  }
+}

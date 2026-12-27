@@ -1,0 +1,19 @@
+{
+  "name": "@perkilo/editor-actions",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "dependencies": {
+    "@perkilo/documents": "*",
+    "@perkilo/host-files": "*",
+    "@perkilo/host-processes": "*",
+    "@perkilo/models-routing": "*",
+    "@perkilo/models-selection": "*",
+    "@perkilo/policy": "*",
+    "@perkilo/protocol": "1.0.0"
+  }
+}

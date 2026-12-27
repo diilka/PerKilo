@@ -1,0 +1,98 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: #0d0f17;
+  color: #e6ebf5;
+  font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Monaco, monospace;
+}
+
+.cm-host-root {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.cm-editor {
+  height: 100%;
+  width: 100%;
+  background: #0d0f17;
+  color: #e6ebf5;
+  font-size: 12.5px;
+  line-height: 1.58;
+  font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Monaco, monospace;
+  outline: none;
+}
+
+.cm-editor.cm-focused {
+  outline: none;
+}
+
+.cm-scroller {
+  overflow: auto;
+  font-family: inherit;
+}
+
+.cm-content {
+  padding: 12px 0;
+  caret-color: #93c5fd;
+}
+
+.cm-line {
+  padding: 0 14px 0 8px;
+}
+
+.cm-gutters {
+  background: #0b0d14;
+  color: #5b6478;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  user-select: none;
+}
+
+.cm-lineNumbers .cm-gutterElement {
+  padding: 0 10px 0 12px;
+  min-width: 34px;
+}
+
+.cm-activeLineGutter {
+  background: rgba(255, 255, 255, 0.04);
+  color: #a5aec0;
+}
+
+.cm-activeLine {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.cm-selectionBackground,
+.cm-editor ::selection {
+  background: rgba(147, 197, 253, 0.18);
+}
+
+.cm-cursor,
+.cm-dropCursor {
+  border-left: 1.5px solid #93c5fd;
+}
+
+.cm-matchingBracket {
+  background: rgba(167, 243, 208, 0.14);
+  outline: 1px solid rgba(167, 243, 208, 0.35);
+}
+
+.cm-panels {
+  background: #131622;
+  color: #e6ebf5;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cm-panels input,
+.cm-panels button {
+  background: rgba(255, 255, 255, 0.07);
+  color: #f3f5fa;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 12px;
+}

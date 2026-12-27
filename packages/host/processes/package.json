@@ -1,0 +1,12 @@
+{
+  "name": "@perkilo/host-processes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Policy-enforced shell process runner, bounded streaming with backpressure, pgid cleanup, and SessionJournal integration for PerKilo",
+  "exports": {
+    ".": {
+      "default": "./src/index.mjs"
+    }
+  }
+}

@@ -1,31 +1,16 @@
-# Dependencies
 node_modules/
+.npm-cache/
+.DS_Store
+*.log
 .env
 .env.*
 !.env.example
-
-# Build output
-out/
-
-# Packaged extension
-*.vsix
-
-# Source maps
-*.map
-
-# VS Code test runner
-.vscode-test/
-
-# OS files
-.DS_Store
-Thumbs.db
-
-# Editor directories
-.idea/
-.vscode/
-
-# Gemini/AI agent artifacts
-.gemini/
-.agents/
-media/migration/
-bridge/icon.png
+*.pem
+*.key
+*.p12
+*.pfx
+.perkilo/
+.perplexicode/
+spikes/
+dist/
+coverage/

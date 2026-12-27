@@ -1,0 +1,12 @@
+{
+  "name": "@perkilo/storage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Versioned atomic storage, migrations, quarantine diagnostics, and redacted session journals for PerKilo",
+  "exports": {
+    ".": {
+      "default": "./src/index.mjs"
+    }
+  }
+}

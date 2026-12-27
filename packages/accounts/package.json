@@ -1,0 +1,16 @@
+{
+  "name": "@perkilo/accounts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Accounts, rotation, login flows and legacy import for PerKilo (STEP-014)",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "dependencies": {
+    "@perkilo/protocol": "*",
+    "@perkilo/secrets": "*",
+    "@perkilo/storage": "*"
+  }
+}

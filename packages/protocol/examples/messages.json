@@ -1,0 +1,44 @@
+{
+  "handshakeInit": {
+    "version": "1.0",
+    "requestId": "req-hs-1",
+    "sessionId": "sess-1",
+    "type": "handshake.init",
+    "payload": {
+      "protocolVersion": "1.0",
+      "canonicalProjectRoot": "/Users/example/projects/demo"
+    }
+  },
+  "handshakeAck": {
+    "version": "1.0",
+    "requestId": "req-hs-1",
+    "sessionId": "sess-1",
+    "type": "handshake.ack",
+    "payload": {
+      "protocolVersion": "1.0",
+      "workerPid": 4242,
+      "capabilities": ["core.run", "core.cancel", "core.approval"]
+    }
+  },
+  "runCancel": {
+    "version": "1.0",
+    "requestId": "req-run-1",
+    "sessionId": "sess-1",
+    "type": "run.cancel",
+    "payload": {
+      "reason": "User clicked Stop"
+    }
+  },
+  "error": {
+    "version": "1.0",
+    "requestId": "req-run-1",
+    "sessionId": "sess-1",
+    "type": "error",
+    "payload": {
+      "code": "ERR_KEYCHAIN_LOCKED",
+      "message": "macOS Keychain is locked; unlock Keychain Access and retry.",
+      "retriable": true,
+      "requestId": "req-run-1"
+    }
+  }
+}

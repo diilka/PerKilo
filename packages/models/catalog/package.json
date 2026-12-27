@@ -1,0 +1,15 @@
+{
+  "name": "@perkilo/models-catalog",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Model catalog, bundled fallback and verified remote update (STEP-026)",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "dependencies": {
+    "@perkilo/protocol": "*",
+    "@perkilo/storage": "*"
+  }
+}

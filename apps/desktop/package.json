@@ -1,0 +1,26 @@
+{
+  "name": "@perkilo/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PerKilo Electron desktop shell (main, preload, renderer, worker bootstrap)",
+  "main": "./src/main/index.mjs",
+  "scripts": {
+    "start": "electron src/main/index.mjs"
+  },
+  "dependencies": {
+    "@perkilo/accounts": "*",
+    "@perkilo/documents": "*",
+    "@perkilo/editor-actions": "*",
+    "@perkilo/host-files": "*",
+    "@perkilo/host-processes": "*",
+    "@perkilo/language-services": "*",
+    "@perkilo/models-catalog": "*",
+    "@perkilo/models-routing": "*",
+    "@perkilo/models-selection": "*",
+    "@perkilo/policy": "*",
+    "@perkilo/protocol": "1.0.0",
+    "@perkilo/secrets": "*",
+    "@perkilo/storage": "1.0.0"
+  }
+}

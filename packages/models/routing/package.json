@@ -1,0 +1,15 @@
+{
+  "name": "@perkilo/models-routing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Role-based multi-model routing and cross-model review (STEP-015)",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "dependencies": {
+    "@perkilo/models-catalog": "*",
+    "@perkilo/models-selection": "*"
+  }
+}

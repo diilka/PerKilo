@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <title>PerKilo</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="obsidian-shell">
+    <!-- Фоновое атмосферное свечение для оптического преломления через Liquid Glass -->
+    <div class="ambient-glow ambient-top" aria-hidden="true"></div>
+    <div class="ambient-glow ambient-bottom" aria-hidden="true"></div>
+
+    <!-- Верхняя бесшовная drag-полоса окна macOS (светофоры слева, чистый воздух сверху) -->
+    <header class="tahoe-top-chrome" aria-label="Заголовок окна" data-i18n-aria-label="chrome.aria"></header>
+
+    <!-- Левая парящая вертикальная капсула навигации (Floating Liquid Glass Squircle Rail) -->
+    <aside class="floating-rail liquid-glass" aria-label="Навигация воркбенча" data-i18n-aria-label="rail.aria">
+      <div class="rail-brand" title="PerKilo — Изолированный ИИ-воркбенч для macOS" data-i18n-title="rail.brandTitle">
+        <span class="pk-monogram" aria-hidden="true">PK</span>
+      </div>
+
+      <div class="rail-divider" aria-hidden="true"></div>
+
+      <nav class="rail-nav" role="tablist" aria-label="Основные разделы" data-i18n-aria-label="rail.sectionsAria">
+        <button id="tab-btn-chat" type="button" role="tab" aria-selected="true" aria-controls="panel-chat" tabindex="0" class="rail-btn is-active" data-tab="chat" title="Чат и агентный поток" aria-label="Чат и агентный поток" data-i18n-title="rail.chatTitle" data-i18n-aria-label="rail.chatTitle">
+          <svg class="rail-svg" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4.6 4.2h10.8A1.6 1.6 0 0 1 17 5.8v6.4a1.6 1.6 0 0 1-1.6 1.6H8.2l-3.4 2.4v-2.4H4.6A1.6 1.6 0 0 1 3 12.2V5.8a1.6 1.6 0 0 1 1.6-1.6Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M6.6 7.8h6.8M6.6 10.4h4.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <button id="rail-stage-editor" type="button" class="rail-btn" aria-expanded="false" aria-controls="split-editor-stage" title="Редактор кода и Diff (</>)" aria-label="Редактор кода и Diff (</>)" data-i18n-title="rail.editorTitle" data-i18n-aria-label="rail.editorTitle">
+          <svg class="rail-svg" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M6.8 6.8 3.6 10l3.2 3.2M13.2 6.8 16.4 10l-3.2 3.2M11.1 5l-2.2 10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <button id="rail-stage-git" type="button" class="rail-btn" aria-expanded="false" aria-controls="worktrees-drawer" title="Изолированные ветки Git Worktree и хуки" aria-label="Изолированные ветки Git Worktree и хуки" data-i18n-title="rail.gitTitle" data-i18n-aria-label="rail.gitTitle">
+          <svg class="rail-svg" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="6.2" cy="5.5" r="1.7" stroke="currentColor" stroke-width="1.35"/>
+            <circle cx="6.2" cy="14.5" r="1.7" stroke="currentColor" stroke-width="1.35"/>
+            <circle cx="13.8" cy="7.2" r="1.7" stroke="currentColor" stroke-width="1.35"/>
+            <path d="M6.2 7.2v5.6M13.8 8.9c0 2.3-1.8 3.1-4.8 3.1H6.2" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <button id="rail-stage-terminal" type="button" class="rail-btn" aria-expanded="false" aria-controls="bottom-drawer" title="Терминал и диагностика LSP (⌘J)" aria-label="Терминал и диагностика LSP (⌘J)" data-i18n-title="rail.terminalTitle" data-i18n-aria-label="rail.terminalTitle">
+          <svg class="rail-svg" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect x="3.2" y="4.2" width="13.6" height="11.6" rx="2.3" stroke="currentColor" stroke-width="1.35"/>
+            <path d="m6.4 8.1 2.2 1.9-2.2 1.9M10.2 12h3.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <button id="tab-btn-history" type="button" role="tab" aria-selected="false" aria-controls="panel-history" tabindex="-1" class="rail-btn" data-tab="history" title="Поиск и история сессий" aria-label="Поиск и история сессий" data-i18n-title="rail.historyTitle" data-i18n-aria-label="rail.historyTitle">
+          <svg class="rail-svg" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="4.8" stroke="currentColor" stroke-width="1.4"/>
+            <path d="m12.6 12.6 3.6 3.6" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <div class="rail-spacer" aria-hidden="true"></div>
+
+        <button id="tab-btn-settings" type="button" role="tab" aria-selected="false" aria-controls="panel-settings" tabindex="-1" class="rail-btn" data-tab="settings" title="Настройки и политика безопасности" aria-label="Настройки и политика безопасности" data-i18n-title="rail.settingsTitle" data-i18n-aria-label="rail.settingsTitle">
+          <svg class="rail-svg" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="2.5" stroke="currentColor" stroke-width="1.45"/>
+            <path d="M16.17 12.2a1.38 1.38 0 0 0 .28 1.52l.05.05a1.67 1.67 0 1 1-2.36 2.36l-.05-.05a1.38 1.38 0 0 0-1.52-.28 1.38 1.38 0 0 0-.84 1.26v.14a1.67 1.67 0 1 1-3.34 0v-.07a1.38 1.38 0 0 0-.9-1.26 1.38 1.38 0 0 0-1.52.28l-.05.05a1.67 1.67 0 1 1-2.36-2.36l.05-.05a1.38 1.38 0 0 0 .28-1.52 1.38 1.38 0 0 0-1.26-.84h-.14a1.67 1.67 0 1 1 0-3.34h.07a1.38 1.38 0 0 0 1.26-.9 1.38 1.38 0 0 0-.28-1.52l-.05-.05a1.67 1.67 0 1 1 2.36-2.36l.05.05a1.38 1.38 0 0 0 1.52.28h.07a1.38 1.38 0 0 0 .84-1.26v-.14a1.67 1.67 0 1 1 3.34 0v.07a1.38 1.38 0 0 0 .84 1.26 1.38 1.38 0 0 0 1.52-.28l.05-.05a1.67 1.67 0 1 1 2.36 2.36l-.05.05a1.38 1.38 0 0 0-.28 1.52v.07a1.38 1.38 0 0 0 1.26.84h.14a1.67 1.67 0 1 1 0 3.34h-.07a1.38 1.38 0 0 0-1.26.84Z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Основная строго центрированная сцена контента -->
+    <main class="main-stage">
+      <section id="crash-banner" class="crash-banner liquid-glass-strong hidden" role="alert">
+        <div class="crash-text">
+          <strong data-i18n="crash.title">Сбой изолированного процесса агента</strong>
+          <p id="crash-message" data-i18n="crash.message">Процесс worker завершился аварийно. Незавершённые действия не повторяются автоматически.</p>
+        </div>
+        <button id="restart-btn" type="button" class="btn btn-danger btn-sm" data-i18n="crash.restart">Перезапустить</button>
+      </section>
+
+      <!-- Панель 1: Агентный чат, Diff и правый Split Stage редактора -->
+      <section id="panel-chat" role="tabpanel" aria-labelledby="tab-btn-chat" class="tab-panel chat-panel">
+        <div class="workbench-split-layout">
+          <div class="chat-column">
+            <div id="chat-scroll" class="chat-scroll">
+              <div class="chat-container">
+                <!-- Осмысленный «живой» стартовый экран (исчезает сразу после первого сообщения) -->
+                <section id="empty-hero" class="empty-hero" aria-label="Быстрый старт PerKilo" data-i18n-aria-label="hero.aria">
+                  <div class="hero-header-block">
+                    <div class="hero-brand-lockup">
+                      <img src="./assets/perkilo-logo.png" class="hero-brand-logo" width="58" height="58" alt="" aria-hidden="true">
+                      <span class="hero-brand-wordmark">PerKilo</span>
+                    </div>
+                    <h1 class="hero-title" data-i18n="hero.title">Что построим или проверим сегодня?</h1>
+                    <p class="hero-subtitle" data-i18n="hero.subtitle">Выберите рабочий сценарий в один клик или опишите задачу — все правки и команды проходят через Policy Broker.</p>
+                  </div>
+
+                  <div class="hero-actions-grid" role="group" aria-label="Быстрые сценарии" data-i18n-aria-label="hero.aria">
+                    <button type="button" class="hero-action-card matte-surface" data-hero-card="architect" data-target-mode="architect">
+                      <div class="hero-card-top">
+                        <span class="hero-card-icon" aria-hidden="true">
+                          <svg viewBox="0 0 18 18" fill="none">
+                            <path d="M9 2.5 15.5 6 9 9.5 2.5 6 9 2.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                            <path d="M2.5 9.2 9 12.7l6.5-3.5M2.5 12.3 9 15.8l6.5-3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </span>
+                        <span class="hero-card-title" data-i18n="hero.card.architect.title">Разобрать архитектуру</span>
+                        <span class="hero-card-badge" data-i18n="hero.card.architect.badge">Архитектор</span>
+                      </div>
+                      <p class="hero-card-desc" data-i18n="hero.card.architect.desc">Изучить структуру модулей, связи и составить пошаговый план в Markdown</p>
+                    </button>
+
+                    <button type="button" class="hero-action-card matte-surface" data-hero-card="review" data-target-mode="review">
+                      <div class="hero-card-top">
+                        <span class="hero-card-icon" aria-hidden="true">
+                          <svg viewBox="0 0 18 18" fill="none">
+                            <path d="M9 2.4 14.4 4.5v4.3c0 3.4-2.3 5.8-5.4 6.8-3.1-1-5.4-3.4-5.4-6.8V4.5L9 2.4Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                            <path d="m6.7 9 1.6 1.6 3.2-3.2" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </span>
+                        <span class="hero-card-title" data-i18n="hero.card.review.title">Ревью изменений</span>
+                        <span class="hero-card-badge" data-i18n="hero.card.review.badge">Ревью</span>
+                      </div>
+                      <p class="hero-card-desc" data-i18n="hero.card.review.desc">Проверить локальный git diff на баги, регрессии и безопасность без правок</p>
+                    </button>
+
+                    <button type="button" class="hero-action-card matte-surface" data-hero-card="debug" data-target-mode="debug">
+                      <div class="hero-card-top">
+                        <span class="hero-card-icon" aria-hidden="true">
+                          <svg viewBox="0 0 18 18" fill="none">
+                            <circle cx="9" cy="9.5" r="4" stroke="currentColor" stroke-width="1.3"/>
+                            <path d="M9 5.5V3.5M6.2 6.7 4.4 5.2M11.8 6.7l1.8-1.5M5 9.5H2.8M15.2 9.5H13M5.8 12.4l-1.7 1.4M12.2 12.4l1.7 1.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                          </svg>
+                        </span>
+                        <span class="hero-card-title" data-i18n="hero.card.debug.title">Найти и исправить баг</span>
+                        <span class="hero-card-badge" data-i18n="hero.card.debug.badge">Отладка</span>
+                      </div>
+                      <p class="hero-card-desc" data-i18n="hero.card.debug.desc">Локализовать первопричину сбоя по логам или тестам и подготовить фикс</p>
+                    </button>
+
+                    <button type="button" class="hero-action-card matte-surface" data-hero-card="worktree" data-target-mode="code">
+                      <div class="hero-card-top">
+                        <span class="hero-card-icon" aria-hidden="true">
+                          <svg viewBox="0 0 18 18" fill="none">
+                            <circle cx="5.4" cy="4.8" r="1.6" stroke="currentColor" stroke-width="1.3"/>
+                            <circle cx="5.4" cy="13.2" r="1.6" stroke="currentColor" stroke-width="1.3"/>
+                            <circle cx="12.6" cy="6.6" r="1.6" stroke="currentColor" stroke-width="1.3"/>
+                            <path d="M5.4 6.4v5.2M12.6 8.2c0 2.1-1.6 2.8-4.4 2.8H5.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                          </svg>
+                        </span>
+                        <span class="hero-card-title" data-i18n="hero.card.worktree.title">Изолированный Worktree</span>
+                        <span class="hero-card-badge" data-i18n="hero.card.worktree.badge">Код · Git</span>
+                      </div>
+                      <p class="hero-card-desc" data-i18n="hero.card.worktree.desc">Выполнить задачу в отдельной ветке с проверкой конфликтов, применением или откатом</p>
+                    </button>
+                  </div>
+
+                  <div class="hero-hints-bar">
+                    <button type="button" class="hero-hint-chip" data-hero-hint="context">
+                      <kbd class="hint-kbd" data-i18n="hero.hint.contextKey">@файл</kbd>
+                      <span data-i18n="hero.hint.context">контекст</span>
+                    </button>
+                    <button type="button" class="hero-hint-chip" data-hero-hint="enhance">
+                      <kbd class="hint-kbd">✨</kbd>
+                      <span data-i18n="hero.hint.enhance">улучшение запроса</span>
+                    </button>
+                    <button type="button" class="hero-hint-chip" data-hero-hint="quick-edit">
+                      <kbd class="hint-kbd">⌘I</kbd>
+                      <span data-i18n="hero.hint.quickEdit">быстрая правка</span>
+                    </button>
+                    <button type="button" class="hero-hint-chip" data-hero-hint="editor">
+                      <kbd class="hint-kbd">&lt;/&gt;</kbd>
+                      <span data-i18n="hero.hint.editor">редактор кода</span>
+                    </button>
+                  </div>
+                </section>
+
+                <section id="approval-region" class="approval-region hidden" aria-label="Запросы подтверждения операций" data-i18n-aria-label="approval.regionAria" aria-live="assertive"></section>
+                <div id="chat-feed" class="chat-feed" aria-live="polite" aria-label="Лента сообщений чата" data-i18n-aria-label="approval.feedAria"></div>
+              </div>
+            </div>
+
+            <!-- Парящий нижний док Composer (Sculptural Liquid Glass Capsule) -->
+            <div class="composer-dock">
+              <div class="chat-container composer-stack">
+                <section id="retry-bar" class="retry-bar liquid-glass hidden" role="status">
+                  <span data-i18n="retry.message">Выполнение остановлено. Автоматический повтор команд отключён.</span>
+                  <button id="manual-retry-btn" type="button" class="btn btn-glass btn-sm" data-i18n="retry.btn">Повторить вручную</button>
+                </section>
+
+                <!-- Сворачиваемая стеклянная карточка прогресса Todo & Subtasks (STEP-023) -->
+                <section id="todo-progress-card" class="todo-progress-card liquid-glass hidden" aria-label="Прогресс задач и подзадач" data-i18n-aria-label="todo.aria">
+                  <div class="todo-card-header">
+                    <button id="toggle-todo-card-btn" type="button" class="todo-card-toggle" aria-expanded="true">
+                      <span class="opal-orb opal-orb-sm" aria-hidden="true"></span>
+                      <span id="todo-card-summary" data-i18n="todo.title">План и подзадачи</span>
+                    </button>
+                    <button id="cancel-task-tree-btn" type="button" class="btn btn-danger btn-xs hidden" data-i18n="todo.cancelTree">Отменить подзадачи</button>
+                  </div>
+                  <div id="todo-card-body" class="todo-card-body">
+                    <ul id="todo-items-list" class="todo-items-list"></ul>
+                    <ul id="subtasks-list" class="subtasks-list"></ul>
+                  </div>
+                </section>
+
+                <!-- Единый двухъярусный стеклянный монолит: верхняя статус-полоса (проект + токены) и вложенная капсула Composer -->
+                <div class="composer-monolith">
+                  <!-- Стеклянный поповер выбора проекта (раскрывается вверх над левым краем статус-полосы) -->
+                  <section id="project-popover" class="project-popover liquid-glass-strong hidden" aria-label="Рабочий репозиторий" data-i18n-aria-label="project.title">
+                    <div class="popover-header">
+                      <span class="popover-title" data-i18n="project.title">Рабочий репозиторий</span>
+                      <button id="close-project-popover-btn" type="button" class="btn-icon-xs" aria-label="Закрыть панель проекта" data-i18n-aria-label="project.closeAria">✕</button>
+                    </div>
+                    <code id="project-root" class="project-root-value" title="Текущий канонический корень проекта" data-i18n-title="project.rootTitle">—</code>
+                    <div class="project-actions">
+                      <button id="pick-project-btn" type="button" class="btn btn-glass btn-sm btn-full" data-i18n="project.pickBtn">Открыть папку в Finder…</button>
+                      <div class="project-manual-row">
+                        <input id="project-path-input" type="text" class="input-glass" data-i18n-placeholder="project.pathPlaceholder" placeholder="/путь/к/проекту" aria-label="Путь к корневой папке проекта" data-i18n-aria-label="project.pathAria">
+                        <button id="switch-project-btn" type="button" class="btn btn-opal-subtle btn-sm" data-i18n="project.switchBtn">Перейти</button>
+                      </div>
+                    </div>
+                  </section>
+
+                  <!-- Стеклянный поповер инспектора контекста (раскрывается вверх над правым краем статус-полосы) -->
+                  <section id="context-popover" class="context-popover liquid-glass-strong hidden" aria-label="Инспектор контекста" data-i18n-aria-label="context.title">
+                    <div class="popover-header">
+                      <div class="popover-title-row">
+                        <span class="popover-title" data-i18n="context.title">Инспектор контекста</span>
+                        <span id="context-usage-badge" class="badge-pill-subtle">0%</span>
+                      </div>
+                      <div class="popover-header-actions">
+                        <button id="refresh-context-btn" type="button" class="btn btn-glass btn-xs" data-i18n="context.refresh">Обновить</button>
+                        <button id="close-context-popover-btn" type="button" class="btn-icon-xs" aria-label="Закрыть инспектор контекста" data-i18n-aria-label="context.closeAria">✕</button>
+                      </div>
+                    </div>
+                    <ul id="context-items-list" class="context-items-list" aria-label="Элементы контекста" data-i18n-aria-label="context.listAria"></ul>
+                  </section>
+
+                  <!-- Верхняя интегрированная статус-полоса над Composer (Проект/Ветка слева, Токен-метр справа) -->
+                  <div class="status-island liquid-glass composer-status-tray">
+                    <button id="toggle-project-popover-btn" type="button" class="island-segment island-btn" aria-expanded="false" aria-controls="project-popover" title="Выбрать или сменить рабочий проект" data-i18n-title="island.projectTitle">
+                      <svg class="island-git-svg" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <circle cx="4.5" cy="3.8" r="1.5" stroke="currentColor" stroke-width="1.25"/>
+                        <circle cx="4.5" cy="12.2" r="1.5" stroke="currentColor" stroke-width="1.25"/>
+                        <circle cx="11.5" cy="5.8" r="1.5" stroke="currentColor" stroke-width="1.25"/>
+                        <path d="M4.5 5.3v5.4M11.5 7.3c0 2-1.6 2.7-4.2 2.7H4.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+                      </svg>
+                      <span id="project-short-name" class="island-project-name">perkilo-app</span>
+                      <span class="island-branch-sep" aria-hidden="true">/</span>
+                      <span class="island-branch">main</span>
+                    </button>
+
+                    <!-- Скрытая сводка политики/модели для экранных дикторов и совместимости -->
+                    <span id="policy-summary" class="sr-status">Авто (Sonar) · Код</span>
+
+                    <button id="toggle-context-popover-btn" type="button" class="island-segment island-btn island-telemetry" aria-expanded="false" aria-controls="context-popover" title="Инспектор контекста и бюджет токенов" data-i18n-title="island.contextTitle">
+                      <span id="status-badge" class="sr-status" aria-live="polite">ready</span>
+                      <span id="token-counter-text" class="token-counter-text">
+                        <strong>0</strong> / 128 000 токенов
+                      </span>
+                      <span class="token-meter-track" aria-hidden="true">
+                        <span id="token-meter-fill" class="token-meter-fill"></span>
+                      </span>
+                      <span class="telemetry-hidden-meta" aria-hidden="true">
+                        PID <strong id="worker-pid">—</strong> · v<strong id="protocol-version">—</strong>
+                      </span>
+                    </button>
+                  </div>
+
+                  <!-- Главная парящая скульптурная капсула Composer (вложенная в монолит) -->
+                  <section class="composer-capsule liquid-glass" aria-label="Отправка запроса агенту" data-i18n-aria-label="composer.regionAria">
+                  <form id="run-form" class="composer-form">
+                    <div class="composer-input-row">
+                      <textarea id="prompt-input" rows="1" spellcheck="false" data-i18n-placeholder="composer.placeholder" placeholder="Опишите задачу, упомяните @файл или выберите сценарий выше…" aria-label="Текст запроса для агента" data-i18n-aria-label="composer.promptAria" required></textarea>
+                    </div>
+
+                    <div class="composer-footer-row">
+                      <div class="composer-selectors-and-tools">
+                        <!-- Синхронные скрытые контролы для обратной совместимости модулей -->
+                        <select id="mode-select" class="sr-status" tabindex="-1" aria-hidden="true">
+                          <option value="code">Код</option>
+                          <option value="architect">Архитектор</option>
+                          <option value="ask">Вопрос</option>
+                          <option value="debug">Отладка</option>
+                          <option value="orchestrator">Оркестратор</option>
+                          <option value="review">Ревью</option>
+                        </select>
+                        <select id="permission-mode-select" class="sr-status" tabindex="-1" aria-hidden="true">
+                          <option value="default">По умолчанию</option>
+                          <option value="acceptEdits">Принимать правки</option>
+                          <option value="plan">План (только чтение)</option>
+                          <option value="bypassPermissions">Без запросов (Bypass)</option>
+                        </select>
+                        <input id="full-auto-checkbox" type="checkbox" class="sr-status" tabindex="-1" aria-hidden="true">
+
+                        <!-- Компактный стеклянный пилл выбора Режима агента (1 клик) -->
+                        <div class="composer-picker-wrap">
+                          <button id="composer-mode-btn" type="button" class="composer-pill-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="composer-mode-menu" title="Выбрать режим агента (серверные ограничения инструментов)" data-i18n-title="composer.modeBtnTitle">
+                            <svg class="composer-pill-svg" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                              <path d="M8 2.2 13.5 5v6L8 13.8 2.5 11V5L8 2.2Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                              <circle cx="8" cy="8" r="1.5" fill="currentColor"/>
+                            </svg>
+                            <span id="composer-mode-label" class="composer-pill-text">Код</span>
+                            <span class="composer-pill-chevron" aria-hidden="true">▾</span>
+                          </button>
+
+                          <div id="composer-mode-menu" class="composer-dropdown-menu liquid-glass-strong hidden" role="listbox" aria-label="Выбор режима агента" data-i18n-aria-label="composer.modeMenuAria"></div>
+                        </div>
+
+                        <!-- Компактный стеклянный пилл выбора Модели (1 клик) -->
+                        <div class="composer-picker-wrap">
+                          <button id="composer-model-btn" type="button" class="composer-pill-btn composer-model-pill" aria-haspopup="listbox" aria-expanded="false" aria-controls="composer-model-menu" title="Быстрый выбор модели запроса" data-i18n-title="composer.modelBtnTitle">
+                            <svg class="composer-pill-svg" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                              <circle cx="8" cy="8" r="1.25" fill="currentColor"/>
+                              <ellipse cx="8" cy="8" rx="5.8" ry="2.3" stroke="currentColor" stroke-width="1.1" transform="rotate(-28 8 8)"/>
+                              <ellipse cx="8" cy="8" rx="5.8" ry="2.3" stroke="currentColor" stroke-width="1.1" transform="rotate(32 8 8)"/>
+                            </svg>
+                            <span id="composer-model-label" class="composer-pill-text">Авто (Sonar)</span>
+                            <span id="composer-thinking-dot" class="thinking-dot hidden" aria-hidden="true"></span>
+                            <span class="composer-pill-chevron" aria-hidden="true">▾</span>
+                          </button>
+
+                          <div id="composer-model-menu" class="composer-dropdown-menu composer-model-menu liquid-glass-strong hidden" role="listbox" aria-label="Быстрый выбор модели" data-i18n-aria-label="composer.modelMenuAria">
+                            <div class="composer-menu-header">
+                              <span class="popover-title" data-i18n="models.quickMenuHeader">Модель запроса</span>
+                              <button id="composer-open-full-models-btn" type="button" class="composer-menu-link" data-i18n="models.openAdvanced">Параметры и роутинг →</button>
+                            </div>
+                            <div id="composer-model-options" class="composer-menu-list"></div>
+                          </div>
+                        </div>
+
+                        <span class="capsule-divider" aria-hidden="true"></span>
+
+                        <div class="composer-left-tools">
+                          <button id="attach-context-btn" type="button" class="capsule-icon-btn" title="Добавить @-упоминание файла в контекст" aria-label="Добавить @-упоминание файла в контекст" data-i18n-title="composer.attachTitle" data-i18n-aria-label="composer.attachTitle">
+                            <svg class="tool-svg" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                              <path d="M13.6 6.6 8 12.2a2.1 2.1 0 1 0 3 3l5.8-5.8a3.7 3.7 0 0 0-5.2-5.2L5.8 10a5.3 5.3 0 0 0 7.5 7.5l4.2-4.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                          </button>
+                          <button id="enhance-prompt-btn" type="button" class="capsule-icon-btn" title="Улучшить формулировку запроса" aria-label="Улучшить формулировку запроса" data-i18n-title="composer.enhanceTitle" data-i18n-aria-label="composer.enhanceTitle">
+                            <svg class="tool-svg" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                              <path d="m9.5 3.2 1.4 3.8 3.8 1.4-3.8 1.4-1.4 3.8-1.4-3.8-3.8-1.4 3.8-1.4 1.4-3.8ZM15.2 12.6l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                            </svg>
+                          </button>
+                          <button id="enhance-cancel-btn" type="button" class="btn btn-danger btn-xs hidden" title="Отменить улучшение запроса" data-i18n="composer.enhanceCancel" data-i18n-title="composer.enhanceCancelTitle">Отмена ✨</button>
+                          <button id="quick-voice-hint-btn" type="button" class="capsule-icon-btn" title="Голосовой ввод macOS (дважды нажмите Fn)" aria-label="Голосовой ввод macOS (дважды нажмите Fn)" data-i18n-title="composer.voiceTitle" data-i18n-aria-label="composer.voiceTitle">
+                            <svg class="tool-svg" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                              <rect x="7.5" y="3.2" width="5" height="8.6" rx="2.5" stroke="currentColor" stroke-width="1.35"/>
+                              <path d="M5.2 9.8a4.8 4.8 0 0 0 9.6 0M10 14.6v2.4M7.6 17h4.8" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="composer-right-actions">
+                        <!-- Единая кнопка политики / локальных разрешений (в стиле Local Permissions) -->
+                        <div class="composer-picker-wrap composer-policy-wrap">
+                          <button id="composer-policy-btn" type="button" class="composer-policy-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="composer-policy-menu" title="Локальные разрешения и политика выполнения" data-i18n-title="policy.btnTitle">
+                            <span id="composer-policy-icon" class="composer-policy-icon" aria-hidden="true"></span>
+                            <span id="composer-policy-label" class="composer-policy-text">С подтверждением</span>
+                            <svg class="composer-policy-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                              <path d="m2.8 4.5 3.2 3.2 3.2-3.2" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                          </button>
+
+                          <div id="composer-policy-menu" class="composer-dropdown-menu composer-policy-menu liquid-glass-strong hidden" role="listbox" aria-label="Локальные разрешения" data-i18n-aria-label="policy.menuHeader">
+                            <div class="policy-menu-title" data-i18n="policy.menuHeader">Локальные разрешения</div>
+                            <div id="composer-policy-options" class="policy-options-list"></div>
+                          </div>
+                        </div>
+
+                        <button id="cancel-btn" type="button" class="btn-stop hidden" data-i18n="composer.stop" disabled>Стоп ■</button>
+                        <button id="run-btn" type="submit" class="btn-opal-submit">
+                          <span data-i18n="composer.submit">Отправить</span>
+                          <span class="submit-arrow" aria-hidden="true">→</span>
+                        </button>
+                      </div>
+                    </div>
+                  </form>
+                </section>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Правый матовый Split Stage редактора (CodeMirror 6, STEP-016 / STEP-017) -->
+          <aside id="split-editor-stage" class="split-editor-stage hidden" aria-label="Встроенный редактор документов" data-i18n-aria-label="editor.stageAria">
+            <div class="editor-stage-header liquid-glass">
+              <div class="editor-tabs-row">
+                <div id="editor-tabs-list" class="editor-tabs-list" role="tablist" aria-label="Открытые файлы" data-i18n-aria-label="editor.tabsAria"></div>
+                <div class="editor-file-picker">
+                  <select id="editor-file-select" class="pill-select" aria-label="Открыть файл проекта" data-i18n-aria-label="editor.openFileAria">
+                    <option value="" data-i18n="editor.openFilePlaceholder">Открыть файл…</option>
+                  </select>
+                  <button id="close-editor-stage-btn" type="button" class="btn-icon-xs" title="Скрыть редактор" aria-label="Скрыть редактор" data-i18n-title="editor.closeTitle" data-i18n-aria-label="editor.closeTitle">✕</button>
+                </div>
+              </div>
+
+              <div class="editor-actions-toolbar">
+                <div class="editor-toolbar-group">
+                  <button id="editor-save-btn" type="button" class="btn btn-glass btn-xs" title="Сохранить файл (⌘S)" data-i18n="editor.save" data-i18n-title="editor.saveTitle">Сохранить</button>
+                  <button id="editor-undo-btn" type="button" class="btn btn-glass btn-xs" title="Отменить действие" data-i18n="editor.undo" data-i18n-title="editor.undoTitle">Отменить</button>
+                  <button id="editor-redo-btn" type="button" class="btn btn-glass btn-xs" title="Повторить действие" data-i18n="editor.redo" data-i18n-title="editor.redoTitle">Повторить</button>
+                  <button id="editor-quick-edit-btn" type="button" class="btn btn-opal-subtle btn-xs" title="Потоковая быстрая правка выделения (⌘I)" data-i18n="editor.quickEdit" data-i18n-title="editor.quickEditTitle">Правка ⌘I</button>
+                </div>
+                <div class="editor-toolbar-group">
+                  <button id="editor-explain-btn" type="button" class="btn btn-glass btn-xs" data-editor-action="explainCode" data-i18n="editor.explain">Объяснить</button>
+                  <button id="editor-fix-btn" type="button" class="btn btn-glass btn-xs" data-editor-action="fixCode" data-i18n="editor.fix">Исправить</button>
+                  <button id="editor-improve-btn" type="button" class="btn btn-glass btn-xs" data-editor-action="improveCode" data-i18n="editor.improve">Улучшить</button>
+                  <button id="editor-context-btn" type="button" class="btn btn-glass btn-xs" data-editor-action="addToContext" data-i18n="editor.addContext">@ В контекст</button>
+                  <button id="editor-commit-msg-btn" type="button" class="btn btn-glass btn-xs" title="Сгенерировать сообщение коммита из git diff (без авто-коммита)" data-i18n="editor.commitMsg" data-i18n-title="editor.commitMsgTitle">Коммит</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Оверлей потокового Quick Edit (Cmd+I) -->
+            <section id="quick-edit-overlay" class="quick-edit-overlay liquid-glass-strong hidden" aria-label="Быстрая правка в коде" data-i18n-aria-label="editor.qeAria">
+              <div class="popover-header">
+                <span class="popover-title" data-i18n="editor.qeTitle">Быстрая правка в коде (⌘I)</span>
+                <button id="quick-edit-close-btn" type="button" class="btn-icon-xs" aria-label="Закрыть быструю правку" data-i18n-aria-label="editor.qeCloseAria">✕</button>
+              </div>
+              <form id="quick-edit-form" class="quick-edit-form">
+                <input id="quick-edit-input" type="text" class="input-glass" data-i18n-placeholder="editor.qePlaceholder" placeholder="Что изменить в выделенном фрагменте?">
+                <button id="quick-edit-run-btn" type="submit" class="btn btn-opal-subtle btn-xs" data-i18n="editor.qeRun">Запустить</button>
+              </form>
+              <div id="quick-edit-diff-box" class="quick-edit-diff-box hidden">
+                <pre id="quick-edit-diff-pre" class="quick-edit-diff-pre"></pre>
+                <div class="quick-edit-actions">
+                  <span id="quick-edit-meta" class="quick-edit-meta"></span>
+                  <button id="quick-edit-accept-btn" type="button" class="btn btn-opal-subtle btn-xs" data-i18n="editor.qeAccept">Применить</button>
+                  <button id="quick-edit-cancel-btn" type="button" class="btn btn-glass btn-xs" data-i18n="editor.qeCancel">Отмена</button>
+                </div>
+              </div>
+            </section>
+
+            <div id="editor-empty-state" class="editor-empty-state">
+              <p data-i18n="editor.empty">Выберите файл проекта в списке сверху или кликните по диагностике, чтобы открыть CodeMirror 6.</p>
+            </div>
+            <div id="cm-editor-mount" class="cm-editor-mount hidden"></div>
+            <footer class="editor-status-bar">
+              <span id="editor-status-cursor">Стр 1, Стлб 1</span>
+              <span id="editor-status-meta">plaintext · v0</span>
+            </footer>
+          </aside>
+        </div>
+
+        <!-- Нижний компактный Drawer: LSP Problems & Terminal (STEP-018 / P-009.3) -->
+        <section id="bottom-drawer" class="bottom-drawer liquid-glass-strong hidden" aria-label="Терминал и диагностика LSP" data-i18n-aria-label="drawer.aria">
+          <div class="bottom-drawer-header">
+            <div class="bottom-drawer-tabs" role="tablist" aria-label="Вкладки нижней панели" data-i18n-aria-label="drawer.tabsAria">
+              <button id="drawer-tab-problems" type="button" role="tab" aria-selected="true" class="seg-btn is-active" data-drawer-tab="problems">
+                <span data-i18n="drawer.problemsTab">Проблемы</span> (<span id="problems-count-badge">0</span>)
+              </button>
+              <button id="drawer-tab-terminal" type="button" role="tab" aria-selected="false" class="seg-btn" data-drawer-tab="terminal" data-i18n="drawer.terminalTab">Терминал (&gt;_)</button>
+            </div>
+            <div class="bottom-drawer-controls">
+              <label class="inline-checkbox" title="Разрешить запуск проектных LSP-серверов из .lsp.json для текущего репозитория" data-i18n-title="drawer.trustLspTitle">
+                <input id="lsp-trust-toggle" type="checkbox">
+                <span data-i18n="drawer.trustLsp">Доверять .lsp.json</span>
+              </label>
+              <button id="close-bottom-drawer-btn" type="button" class="btn-icon-xs" aria-label="Скрыть нижнюю панель" data-i18n-aria-label="drawer.closeAria">✕</button>
+            </div>
+          </div>
+
+          <div id="drawer-pane-problems" class="drawer-pane">
+            <div id="lsp-capabilities-bar" class="lsp-capabilities-bar"></div>
+            <ul id="lsp-problems-list" class="lsp-problems-list" aria-label="Список диагностик LSP" data-i18n-aria-label="drawer.problemsListAria"></ul>
+          </div>
+
+          <div id="drawer-pane-terminal" class="drawer-pane hidden">
+            <div class="terminal-run-bar">
+              <input id="terminal-cmd-input" type="text" class="input-glass" data-i18n-placeholder="drawer.cmdPlaceholder" placeholder="Команда в папке проекта (например, npm test)…" aria-label="Команда терминала" data-i18n-aria-label="drawer.cmdAria">
+              <button id="terminal-run-btn" type="button" class="btn btn-opal-subtle btn-xs" data-i18n="drawer.runBtn">Запустить</button>
+              <button id="terminal-stop-btn" type="button" class="btn btn-danger btn-xs hidden" data-i18n="drawer.stopBtn">Стоп</button>
+            </div>
+            <pre id="terminal-output-pre" class="terminal-output-pre" aria-live="polite" data-i18n="drawer.readyOutput">Готов к выполнению команд по явному запуску пользователя.</pre>
+          </div>
+        </section>
+      </section>
+
+      <!-- Панель 2: История сессий (SessionJournal) -->
+      <section id="panel-history" role="tabpanel" aria-labelledby="tab-btn-history" class="tab-panel stage-sheet hidden" hidden>
+        <div class="sheet-container">
+          <div class="panel-toolbar">
+            <div>
+              <div class="ai-pill">
+                <span class="opal-orb" aria-hidden="true"></span>
+                <span data-i18n="history.badge">Журнал сессий</span>
+              </div>
+              <h2 data-i18n="history.title">История сессий</h2>
+              <p class="panel-subtitle" data-i18n="history.subtitle">Локальный журнал событий без секретов (Application Support / PerKilo)</p>
+            </div>
+            <div class="toolbar-actions">
+              <input id="history-search-input" type="search" class="input-glass input-glass-sm" data-i18n-placeholder="history.searchPlaceholder" placeholder="Поиск по истории…" aria-label="Поиск по истории" data-i18n-aria-label="history.searchPlaceholder">
+              <button id="export-task-btn" type="button" class="btn btn-glass btn-sm" data-i18n="history.export">Экспорт задачи</button>
+              <button id="copy-diagnostics-btn" type="button" class="btn btn-glass btn-sm" data-i18n="history.diagnostics">Копировать диагностику</button>
+              <button id="refresh-history-btn" type="button" class="btn btn-glass btn-sm" data-i18n="history.refresh">Обновить</button>
+              <button id="clear-history-btn" type="button" class="btn btn-danger btn-sm" data-i18n="history.clear">Очистить</button>
+            </div>
+          </div>
+          <div class="history-layout">
+            <ul id="history-list" class="history-list matte-surface" aria-label="Список сохранённых сессий" data-i18n-aria-label="history.listAria"></ul>
+            <div class="history-detail-col">
+              <pre id="history-detail" class="history-detail matte-surface" aria-label="Детали выбранной сессии" data-i18n-aria-label="history.detailAria">Выберите сессию из списка.</pre>
+              <section id="checkpoints-panel" class="checkpoints-panel matte-surface" aria-label="Контрольные точки и откат" data-i18n-aria-label="checkpoints.title">
+                <div class="popover-header">
+                  <span class="popover-title" data-i18n="checkpoints.title">Контрольные точки и откат</span>
+                  <button id="refresh-checkpoints-btn" type="button" class="btn btn-glass btn-xs" data-i18n="history.refresh">Обновить</button>
+                </div>
+                <ul id="checkpoints-list" class="checkpoints-list"></ul>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Стеклянная панель Git Worktrees & Hooks (STEP-024) -->
+      <aside id="worktrees-drawer" class="worktrees-drawer liquid-glass-strong hidden" aria-label="Изолированные ветки Git Worktree и хуки" data-i18n-aria-label="worktrees.aria">
+        <div class="popover-header">
+          <div class="popover-title-row">
+            <span class="popover-title" data-i18n="worktrees.title">Ветки Worktree и хуки</span>
+            <span id="hooks-trust-badge" class="badge-pill-subtle" data-i18n="worktrees.untrusted">Недоверенный</span>
+          </div>
+          <div class="popover-header-actions">
+            <button id="create-worktree-btn" type="button" class="btn btn-opal-subtle btn-xs" data-i18n="worktrees.create">+ Новая ветка</button>
+            <button id="close-worktrees-drawer-btn" type="button" class="btn-icon-xs" aria-label="Закрыть панель веток Worktree" data-i18n-aria-label="worktrees.closeAria">✕</button>
+          </div>
+        </div>
+        <div id="worktrees-list" class="worktrees-list"></div>
+        <div class="hooks-journal-section">
+          <span class="popover-title" data-i18n="worktrees.journal">Журнал хуков</span>
+          <ul id="hooks-journal-list" class="hooks-journal-list"></ul>
+        </div>
+      </aside>
+
+      <!-- Панель 3: Настройки, политика безопасности и маршрутизация моделей -->
+      <section id="panel-settings" role="tabpanel" aria-labelledby="tab-btn-settings" class="tab-panel stage-sheet hidden" hidden>
+        <div class="sheet-container">
+          <div class="panel-toolbar">
+            <div>
+              <div class="ai-pill">
+                <span class="opal-orb" aria-hidden="true"></span>
+                <span data-i18n="settings.badge">Политика и Keychain</span>
+              </div>
+              <h2 data-i18n="settings.title">Настройки и политика</h2>
+              <p class="panel-subtitle" data-i18n="settings.subtitle">Секреты хранятся исключительно в macOS Keychain и недоступны процессу renderer.</p>
+            </div>
+            <div class="segmented-control settings-sections-nav">
+              <button id="settings-tab-general" type="button" class="seg-btn is-active" data-settings-section="general" data-i18n="settings.tabGeneral">Общие и политика</button>
+              <button id="settings-tab-models" type="button" class="seg-btn" data-settings-section="models" data-i18n="settings.tabModels">Модели и роутинг</button>
+            </div>
+          </div>
+
+          <!-- Раздел 1: Общие и политика -->
+          <div id="settings-section-general" class="settings-section-pane">
+            <form id="settings-form" class="settings-form matte-surface">
+              <div class="settings-grid">
+                <label class="setting-field">
+                  <span data-i18n="settings.languageLabel">Язык интерфейса</span>
+                  <select id="setting-language">
+                    <option value="ru">Русский</option>
+                    <option value="en">English</option>
+                  </select>
+                </label>
+                <label class="setting-field">
+                  <span data-i18n="settings.modeLabel">Режим агента по умолчанию</span>
+                  <select id="setting-mode">
+                    <option value="code">Код</option>
+                    <option value="architect">Архитектор</option>
+                    <option value="ask">Вопрос</option>
+                    <option value="debug">Отладка</option>
+                    <option value="orchestrator">Оркестратор</option>
+                    <option value="review">Ревью</option>
+                  </select>
+                </label>
+                <label class="setting-field">
+                  <span data-i18n="settings.permissionLabel">Режим разрешений по умолчанию</span>
+                  <select id="setting-permission-mode">
+                    <option value="default">По умолчанию</option>
+                    <option value="acceptEdits">Принимать правки</option>
+                    <option value="plan">План (только чтение)</option>
+                    <option value="bypassPermissions">Без запросов (Bypass)</option>
+                  </select>
+                </label>
+                <label class="setting-field">
+                  <span data-i18n="settings.maxReadLabel">Макс. строк чтения файла</span>
+                  <input id="setting-max-read-lines" type="number" min="50" max="2000" step="10" value="200">
+                </label>
+                <label class="setting-field">
+                  <span data-i18n="settings.timeoutLabel">Таймаут команды (сек)</span>
+                  <input id="setting-command-timeout" type="number" min="5" max="600" step="5" value="30">
+                </label>
+              </div>
+
+              <fieldset class="auto-approve-fieldset">
+                <legend data-i18n="settings.aaLegend">Автоподтверждение операций (действует только без запрета политики)</legend>
+                <label class="inline-checkbox"><input id="aa-enabled" type="checkbox"><span data-i18n="settings.aaEnabled">Включить автоподтверждение</span></label>
+                <label class="inline-checkbox"><input id="aa-read" type="checkbox"><span data-i18n="settings.aaRead">Чтение файлов проекта</span></label>
+                <label class="inline-checkbox"><input id="aa-write" type="checkbox"><span data-i18n="settings.aaWrite">Запись файлов проекта</span></label>
+                <label class="inline-checkbox"><input id="aa-execute" type="checkbox"><span data-i18n="settings.aaExecute">Команды (без OS sandbox)</span></label>
+                <label class="inline-checkbox"><input id="aa-mcp" type="checkbox"><span data-i18n="settings.aaMcp">Вызовы MCP-инструментов</span></label>
+              </fieldset>
+
+              <div class="settings-actions">
+                <button id="save-settings-btn" type="submit" class="btn-opal-submit btn-opal-sm" data-i18n="settings.save">Сохранить</button>
+                <button id="trigger-demo-diff-btn" type="button" class="btn btn-glass btn-sm" data-i18n="composer.demoDiff">Тест подтверждения Diff</button>
+                <span id="settings-status" class="settings-status" aria-live="polite"></span>
+              </div>
+            </form>
+          </div>
+
+          <!-- Раздел 2: Модели, параметры запроса и маршрутизация по ролям -->
+          <div id="settings-section-models" class="settings-section-pane hidden">
+            <section class="settings-models-card matte-surface" aria-label="Модели, параметры и маршрутизация" data-i18n-aria-label="models.popoverAria">
+              <div class="popover-header">
+                <div class="popover-title-row">
+                  <span class="popover-title" data-i18n="models.title">Модель и маршрутизация</span>
+                  <span id="catalog-badge" class="badge-pill-subtle">Встроенный</span>
+                </div>
+                <div class="popover-header-actions">
+                  <button id="open-accounts-sheet-btn" type="button" class="btn btn-glass btn-xs">
+                    <span data-i18n="models.accountsBtnPrefix">Аккаунты</span> (<span id="accounts-count-badge">0</span>)
+                  </button>
+                  <button id="refresh-catalog-btn" type="button" class="btn btn-glass btn-xs" title="Обновить каталог моделей (проверка SHA-256)" data-i18n="models.refreshBtn" data-i18n-title="models.refreshTitle">Обновить</button>
+                </div>
+              </div>
+
+              <div class="model-params-grid">
+                <label class="param-toggle-card">
+                  <span class="param-label" data-i18n="models.thinking">Мышление</span>
+                  <input id="model-thinking-toggle" type="checkbox">
+                </label>
+
+                <div class="param-segment-card" role="group" aria-label="Веб-поиск" data-i18n-aria-label="models.webSearch">
+                  <span class="param-label" data-i18n="models.webSearch">Веб-поиск</span>
+                  <div class="segmented-control" id="web-search-segment">
+                    <button type="button" class="seg-btn is-active" data-web-search="null" data-i18n="models.wsAuto">Авто</button>
+                    <button type="button" class="seg-btn" data-web-search="true" data-i18n="models.wsOn">Вкл</button>
+                    <button type="button" class="seg-btn" data-web-search="false" data-i18n="models.wsOff">Выкл</button>
+                  </div>
+                </div>
+
+                <label class="param-select-card">
+                  <span class="param-label" data-i18n="models.computeMode">Режим вычислений</span>
+                  <select id="compute-mode-select" class="pill-select-full" aria-label="Режим вычислений" data-i18n-aria-label="models.computeModeAria"></select>
+                </label>
+              </div>
+
+              <div class="model-picker-section">
+                <div class="section-subrow">
+                  <input id="model-search-input" type="search" class="input-glass" data-i18n-placeholder="models.searchPlaceholder" placeholder="Фильтр моделей (Claude, GPT, Gemini, Sonar…)" aria-label="Поиск моделей" data-i18n-aria-label="models.searchAria">
+                </div>
+                <div id="model-list" class="model-list" role="listbox" aria-label="Список моделей каталога" data-i18n-aria-label="models.listAria"></div>
+              </div>
+
+              <div class="routing-section">
+                <div class="section-subrow">
+                  <label class="inline-checkbox">
+                    <input id="routing-enabled-toggle" type="checkbox">
+                    <span data-i18n="models.routingToggle">Маршрутизация моделей по ролям</span>
+                  </label>
+                  <div class="routing-presets-row">
+                    <button type="button" class="btn btn-glass btn-xs routing-preset-btn" data-preset="balanced" data-i18n="models.presetBalanced">Баланс</button>
+                    <button type="button" class="btn btn-glass btn-xs routing-preset-btn" data-preset="flagship" data-i18n="models.presetFlagship">Флагман</button>
+                    <button type="button" class="btn btn-glass btn-xs routing-preset-btn" data-preset="speed" data-i18n="models.presetSpeed">Скорость</button>
+                    <button id="reset-routing-btn" type="button" class="btn btn-glass btn-xs" title="Очистить назначения ролей, не выключая маршрутизацию" data-i18n="models.resetRouting" data-i18n-title="models.resetRoutingTitle">Сбросить</button>
+                  </div>
+                </div>
+                <div id="routing-roles-list" class="routing-roles-list"></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Модальный стеклянный Sheet управления подписочными аккаунтами -->
+    <div id="accounts-sheet-backdrop" class="accounts-sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="accounts-sheet-title">
+      <section id="accounts-sheet" class="accounts-sheet liquid-glass-strong">
+        <div class="popover-header">
+          <div>
+            <h2 id="accounts-sheet-title" class="sheet-title" data-i18n="accounts.title">Подписочные аккаунты и ротация</h2>
+            <p id="accounts-keychain-status" class="sheet-subtitle" data-i18n="accounts.subtitleDefault">macOS Keychain: активен · Проверка сессии: не выполнялась</p>
+          </div>
+          <button id="close-accounts-sheet-btn" type="button" class="btn-icon-xs" aria-label="Закрыть управление аккаунтами" data-i18n-aria-label="accounts.closeAria">✕</button>
+        </div>
+
+        <div class="accounts-rotation-bar">
+          <label class="param-inline">
+            <span data-i18n="accounts.strategyLabel">Стратегия ротации</span>
+            <select id="rotation-strategy-select" class="pill-select">
+              <option value="round-robin" data-i18n="accounts.strategy.roundRobin">По кругу (Round-robin)</option>
+              <option value="least-used" data-i18n="accounts.strategy.leastUsed">Наименее нагруженный</option>
+              <option value="failover-only" data-i18n="accounts.strategy.failoverOnly">Только резерв (Failover)</option>
+            </select>
+          </label>
+          <label class="param-inline">
+            <span data-i18n="accounts.rpmLabel">Запр./мин на акк.</span>
+            <input id="rotation-rpm-input" type="number" min="1" max="120" value="12" class="input-glass input-compact">
+          </label>
+        </div>
+
+        <div id="accounts-list" class="accounts-list" aria-live="polite"></div>
+
+        <div class="accounts-add-box matte-surface">
+          <div class="popover-header">
+            <span class="popover-title" data-i18n="accounts.addTitle">Добавить аккаунт</span>
+            <button id="isolated-login-btn" type="button" class="btn btn-opal-subtle btn-xs" data-i18n="accounts.isolatedLogin">Изолированное окно входа…</button>
+          </div>
+          <form id="add-account-form" class="add-account-form">
+            <input id="add-account-alias" type="text" class="input-glass" data-i18n-placeholder="accounts.aliasPlaceholder" placeholder="Псевдоним (например, Рабочий Max)" maxlength="64">
+            <input id="add-account-token" type="password" class="input-glass" data-i18n-placeholder="accounts.tokenPlaceholder" placeholder="Токен сессии (сохраняется только в Keychain)" autocomplete="off">
+            <input id="add-account-csrf" type="password" class="input-glass" data-i18n-placeholder="accounts.csrfPlaceholder" placeholder="CSRF-токен (необязательно)" autocomplete="off">
+            <button type="submit" class="btn-opal-submit btn-opal-sm" data-i18n="accounts.addBtn">Добавить</button>
+          </form>
+        </div>
+
+        <div class="accounts-import-box matte-surface">
+          <div class="popover-header">
+            <span class="popover-title" data-i18n="accounts.importTitle">Миграция из экспорта</span>
+            <button id="pick-import-file-btn" type="button" class="btn btn-glass btn-xs" data-i18n="accounts.pickImport">Выбрать файл экспорта…</button>
+          </div>
+          <div id="import-preview-panel" class="import-preview-panel hidden">
+            <p id="import-preview-summary" class="import-preview-summary"></p>
+            <button id="confirm-import-btn" type="button" class="btn btn-opal-subtle btn-xs" data-i18n="accounts.confirmImport">Подтвердить импорт</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="toast" class="toast liquid-glass-strong hidden" role="status" aria-live="polite"></div>
+  </div>
+  <script type="module" src="./renderer.js"></script>
+</body>
+</html>

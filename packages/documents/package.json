@@ -1,0 +1,15 @@
+{
+  "name": "@perkilo/documents",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "dependencies": {
+    "@perkilo/host-files": "*",
+    "@perkilo/policy": "*",
+    "@perkilo/protocol": "1.0.0"
+  }
+}

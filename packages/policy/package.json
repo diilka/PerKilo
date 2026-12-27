@@ -1,0 +1,12 @@
+{
+  "name": "@perkilo/policy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Permission rules, CoreGate semantics, and policy broker evaluation for PerKilo",
+  "exports": {
+    ".": {
+      "default": "./src/index.mjs"
+    }
+  }
+}
