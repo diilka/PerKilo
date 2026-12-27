@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <strong>Standalone Electron + Node.js Desktop Workbench (Fork Evolution of <a href="https://github.com/MRX7999/PerplexiCode-Kilo">PerplexiCode-Kilo</a>)</strong><br/>
+  <strong>Standalone Electron + Node.js Desktop AI Coding Workbench</strong><br/>
   <em>Obsidian &amp; Opal Liquid Glass UI · 3-Process Isolation · Keychain SessionLease · Policy-Enforced Brokers</em>
 </p>
 
