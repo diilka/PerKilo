@@ -27,17 +27,7 @@
 Интерфейс построен как **macOS Zen Workbench** в стиле macOS Tahoe / iOS 26 *Liquid Glass* с разделением на три оптических слоя (`Obsidian Canvas` → `Liquid Glass` капсулы → матовые карточки кода и Diff) при **100% соблюдении `sandbox: true`, `contextIsolation: true` и строгого CSP без `unsafe-eval`**:
 
 <p align="center">
-  <img src="./docs/assets/screenshot-workbench.png" alt="PerKilo Main Workbench — Obsidian & Opal Liquid Glass" width="90%" />
-</p>
-
-### Встроенный Split Editor & Diff Stage (CodeMirror 6 в ShadowRoot)
-<p align="center">
-  <img src="./docs/assets/screenshot-editor-stage.png" alt="PerKilo Split Editor Stage" width="90%" />
-</p>
-
-### Настройки, аккаунты и политика безопасности
-<p align="center">
-  <img src="./docs/assets/screenshot-settings.png" alt="PerKilo Settings & Security Policy" width="90%" />
+  <img src="./docs/assets/screenshot-workbench.png" alt="PerKilo Main Workbench — Obsidian & Opal Liquid Glass" width="92%" />
 </p>
 
 ---
