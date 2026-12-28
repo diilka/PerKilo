@@ -1,8 +1,6 @@
 # PerKilo — Isolated macOS AI Coding Workbench
 
-<p align="center">
-  <img src="./docs/assets/perkilo-logo.svg" alt="PerKilo Logo" width="148" height="148" />
-</p>
+<p align="center"><img src="./docs/assets/perkilo-cover.svg" width="100%" alt="PerKilo · macOS, Electron and Node.js" /></p>
 
 <p align="center">
   <strong>Standalone Electron + Node.js Desktop AI Coding Workbench</strong><br/>
